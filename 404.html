@@ -34,5 +34,28 @@
   var m = location.pathname.match(/^\/([a-z0-9._-]{3,30})\/?$/i);
   if (BOOK_LINKS_LIVE && m) location.replace('https://book.lyora.beauty/' + m[1].toLowerCase());
 </script>
+<script>
+  // Shared profile links: lyora.beauty/artist/<handle> and /salon/<id>.
+  // With the app installed, iOS opens these straight in LYORA (universal
+  // links); everyone else lands here and gets a way into the app.
+  (function () {
+    var m = location.pathname.match(/^\/(artist|salon)\/([A-Za-z0-9._-]{2,64})\/?$/);
+    if (!m) return;
+    var appStore = 'https://apps.apple.com/eg/app/lyora-beauty/id6783791717';
+    var isArtist = m[1] === 'artist';
+    document.title = (isArtist ? 'Artist' : 'Salon') + ' on LYORA';
+    document.querySelector('.eyebrow').textContent = isArtist ? 'Artist on LYORA' : 'Salon on LYORA';
+    document.querySelector('.h1').textContent = 'Open this ' + (isArtist ? 'artist' : 'salon') + ' in the LYORA app';
+    document.querySelector('.lede').textContent =
+      'See their work, prices and free times, and book in a few taps. Already have LYORA? Open this link from your iPhone and it goes straight to the profile.';
+    var row = document.querySelector('.cta-row');
+    row.innerHTML = '';
+    var get = document.createElement('a');
+    get.className = 'btn btn-ink'; get.href = appStore; get.textContent = 'Get LYORA on the App Store';
+    var home = document.createElement('a');
+    home.className = 'btn btn-line'; home.href = '/'; home.textContent = 'About LYORA';
+    row.appendChild(get); row.appendChild(home);
+  })();
+</script>
 </body>
 </html>

@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["PJYS8ZY823.com.lyora.lyora"],
+        "components": [
+          { "/": "/artist/*", "comment": "Shared artist profiles" },
+          { "/": "/salon/*", "comment": "Shared salon profiles" }
+        ]
+      }
+    ]
+  }
+}
